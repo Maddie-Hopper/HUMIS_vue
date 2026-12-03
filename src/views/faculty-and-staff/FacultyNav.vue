@@ -1,5 +1,24 @@
 <script setup>
+import {computed, ref, watch} from "vue";
+import {useRoute} from 'vue-router';
+import newFacultyData from "@/data/new-faculty-data.js";
 
+const route = useRoute()
+const facultyMember = ref(null)
+
+const isOnNewFacultyRoute = computed(() => {
+  return route.name === 'new-faculty' || route.name === 'faculty-details'
+})
+
+const loadFaculty = async (id) => {
+  facultyMember.value = newFacultyData.find(faculty => faculty.id === Number(id)) ?? null
+}
+
+watch(
+    () => route.params.facultyId,
+    (id) => loadFaculty(id),
+    {immediate: true}
+)
 </script>
 
 <template>
@@ -9,6 +28,16 @@
     <div class="links">
 
       <router-link :to="{ name: 'new-faculty'}">New faculty</router-link>
+
+      <div v-if="isOnNewFacultyRoute" class="indented">
+        <router-link
+            v-for="person in newFacultyData"
+            :to="{ name: 'faculty-details', params: { facultyId: person.id}}"
+            v-text="`${person.first_name} ${person.last_name}`"
+        />
+
+      </div>
+
 
       <router-link :to="{ name: 'faculty-listing'}">Faculty listing</router-link>
 
@@ -40,6 +69,17 @@ section.faculty-nav {
         font-weight: bold;
       }
     }
+
+    .indented {
+      margin-left: 1rem;
+      display: flex;
+      flex-direction: column;
+
+      a {
+        color: var(--burgundy);
+      }
+    }
+
   }
 }
 </style>
