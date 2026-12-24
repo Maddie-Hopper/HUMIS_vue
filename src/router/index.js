@@ -8,7 +8,7 @@ import FacultyListing from "@/views/faculty-and-staff/FacultyListing.vue";
 import StaffListing from "@/views/faculty-and-staff/StaffListing.vue";
 import NewFaculty from "@/views/faculty-and-staff/NewFaculty.vue";
 import FacultyDetails from "@/views/faculty-and-staff/FacultyDetails.vue";
-import CoursesSyllabi from "@/views/CoursesSyllabi.vue";
+import UnderGrad from "@/views/UnderGrad.vue";
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
@@ -39,11 +39,11 @@ const router = createRouter({
             }
         },
         {
-            path: '/courses-syllabi',
-            name: 'courses-syllabi',
-            component: CoursesSyllabi,
+            path: '/UnderGrad',
+            name: 'undergrad',
+            component: UnderGrad,
             meta: {
-                prettyName: 'Courses & Syllabi',
+                prettyName: 'Undergraduate Students',
             }
         },
         {
