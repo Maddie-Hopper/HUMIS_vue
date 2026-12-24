@@ -1,5 +1,6 @@
 <script setup>
 import InnerLayout from "@/views/layouts/inner-layout.vue";
+import classroomImage from "@/assets/files/undergradclass.png";
 
 </script>
 
@@ -26,10 +27,10 @@ import InnerLayout from "@/views/layouts/inner-layout.vue";
         <div class="undergraduate-content">
 
           <img
-              src="@assets/files/undergradclass.png"
+              :src="classroomImage"
               alt="Undergraduate students in a classroom"
               class="classroom-image"
-          >
+          />
 
           <p>
             History lies at the center of a liberal arts education.
@@ -58,31 +59,33 @@ import InnerLayout from "@/views/layouts/inner-layout.vue";
 
 <style scoped>
 .undergraduate-container {
-  padding: 25px 30px;
+  padding: 20px 25px;
   font-family: Arial, sans-serif;
   color: #333333;
+  container-type: inline-size;
+  min-width: 0;
 }
 
 .page-title {
   color: #B82025;
-  font-size: clamp(28px, 5.8vw, 56px);
+  font-size: clamp(18px, 6cqi, 56px);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.05;
   text-align: center;
   text-transform: uppercase;
-  border-bottom: 14px solid #B82025;
-  margin: 0 0 24px;
+  border-bottom: 12px solid #B82025;
+  margin: 0 0 20px;
 }
 
 .undergraduate-layout {
   display: grid;
   grid-template-columns: 31% minmax(0, 1fr);
-  min-height: 760px;
+  min-height: 600px;
 }
 
 .undergraduate-sidebar {
   border-right: 2px dotted #777777;
-  padding: 12px 20px 0 8px;
+  padding: 12px 12px 0 6px;
 }
 
 .undergraduate-sidebar ul {
@@ -97,7 +100,7 @@ import InnerLayout from "@/views/layouts/inner-layout.vue";
 
 .undergraduate-sidebar a {
   color: #333333;
-  font-size: 18px;
+  font-size: clamp(12px, 2cqi, 18px);
   text-decoration: none;
 }
 
@@ -106,28 +109,28 @@ import InnerLayout from "@/views/layouts/inner-layout.vue";
 }
 
 .undergraduate-content {
-  padding: 6px 0 30px 30px;
+  padding: 6px 0 25px 20px;
+  min-width: 0;
 }
 
 .classroom-image {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: 22px;
-  margin-bottom: 22px;
+  height: auto;
+  border-radius: 20px;
+  margin-bottom: 18px;
 }
 
 .undergraduate-content p {
-  font-size: 20px;
-  line-height: 1.18;
+  font-size: clamp(13px, 2.2cqi, 20px);
+  line-height: 1.2;
   text-align: justify;
   margin: 0 0 20px;
 }
 
 .more-link {
   color: #B82025;
-  font-size: 16px;
+  font-size: clamp(11px, 1.8cqi, 16px);
   font-weight: bold;
   text-decoration: none;
   text-transform: uppercase;
@@ -137,11 +140,7 @@ import InnerLayout from "@/views/layouts/inner-layout.vue";
   text-decoration: underline;
 }
 
-@media (max-width: 650px) {
-  .undergraduate-container {
-    padding: 20px;
-  }
-
+@container (max-width: 420px) {
   .undergraduate-layout {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -150,7 +149,7 @@ import InnerLayout from "@/views/layouts/inner-layout.vue";
   .undergraduate-sidebar {
     border-right: none;
     border-bottom: 2px dotted #777777;
-    padding: 0 0 20px;
+    padding-bottom: 15px;
   }
 
   .undergraduate-content {
@@ -158,7 +157,7 @@ import InnerLayout from "@/views/layouts/inner-layout.vue";
   }
 
   .undergraduate-content p {
-    font-size: 18px;
+    text-align: left;
   }
 }
 </style>
